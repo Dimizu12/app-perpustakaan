@@ -17,7 +17,7 @@
                 <th>Penerbit</th>
                 <th>Tahun</th>
                 <th>Stok</th>
-                <th>Category ID</th>
+                <th>Kategori</th>
                 <th>Aksi</th>
             </tr>
         </thead>
@@ -30,7 +30,7 @@
                     <td>{{ $book['publisher'] }}</td>
                     <td>{{ $book['publication_year'] }}</td>
                     <td>{{ $book['stock'] }}</td>
-                    <td>{{ $book['category_id'] }}</td>
+                    <td>{{ $book['category']['category_name'] ?? '-' }}</td>
                     <td>
                         <a href="{{ route('books.show', $book['id']) }}">Detail</a>
                         |
@@ -52,6 +52,4 @@
     </table>
 
     {{ $books->links() }}
-
-    <p><em>Catatan: kolom kategori masih menampilkan ID. Menampilkan nama kategori memerlukan Eloquent Relationship, dipelajari di Pertemuan 7.</em></p>
 @endsection

@@ -41,8 +41,8 @@
             <td>{{ $book['stock'] }}</td>
         </tr>
         <tr>
-            <th>Category ID</th>
-            <td>{{ $book['category_id'] }}</td>
+            <th>Kategori</th>
+            <td>{{ $book['category']['category_name'] ?? '-' }}</td>
         </tr>
     </table>
 </body>
