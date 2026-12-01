@@ -40,6 +40,6 @@
             @endforelse
         </tbody>
     </table>
-@endsection
 
-{{ $categories->links() }}
+    {{ $categories->links() }}
+@endsection

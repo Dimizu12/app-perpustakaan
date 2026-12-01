@@ -55,6 +55,6 @@
             @endforelse
         </tbody>
     </table>
-@endsection
 
-{{ $members->appends(request()->query())->links() }}
+    {{ $members->appends(request()->query())->links() }}
+@endsection

@@ -4,8 +4,9 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
-class StroreMemberRequest extends FormRequest
+class StoreMemberRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -15,15 +16,15 @@ class StroreMemberRequest extends FormRequest
     public function rules(): array {
         return [
             'name' => 'required|string|max:100',
-            'nim' => 'required|string|unique:members,nim',
-            'email' => 'required|string|email|max:255|unique:members,email',
+            'nim' => ['required', 'string', Rule::unique('members', 'nim')->ignore($this->route('member'))],
+            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('members', 'email')->ignore($this->route('member'))],
             'phone_num' => 'required|string|digits_between:4,15', //make this to number data type that can zero as the first input
             'address' => 'required|string',
             'status' => 'required|string',
         ];
     }
 
-    public function massage(): array {
+    public function messages(): array {
         return [
             'name.required' => 'Name is required.',
             'name.max' => 'Name may not be greater than 100 characters.',

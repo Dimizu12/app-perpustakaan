@@ -9,7 +9,7 @@ class Loan extends Model
     protected $fillable = [
         'member_id', 
         'user_id', 
-        'date_borrowed',
+        'loan_date',
         'return_date', 
         'date_returned', 
         'status',

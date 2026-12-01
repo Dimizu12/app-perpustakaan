@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreBookRequest extends FormRequest
 {
@@ -26,13 +27,13 @@ class StoreBookRequest extends FormRequest
             'writer' => 'required|string|max:100',
             'publisher' => 'required|string|max:100',
             'publication_year' => 'required|integer|min:1900|max:'.date('Y'),
-            'isbn' => 'nullable|string|max:20',
+            'isbn' => ['nullable', 'string', 'max:20', Rule::unique('books', 'isbn')->ignore($this->route('book'))],
             'stock' => 'required|integer|min:0',
             'category_id' => 'required|integer|exists:categories,id'
         ];
     }
 
-    public function massage(): array {
+    public function messages(): array {
         return [
             'title.required' => 'The book title is required.',
             'title.max' => 'The book title may not be greater than 200 characters.',

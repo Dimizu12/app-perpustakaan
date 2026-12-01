@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StroreMemberRequest;
+use App\Http\Requests\StoreMemberRequest;
 use Illuminate\Http\Request;
 use App\Models\Member;
 
@@ -23,7 +23,7 @@ class MemberController extends Controller
         return view('members.create', compact('members'));
     }
 
-    public function store(StroreMemberRequest $request)
+    public function store(StoreMemberRequest $request)
     {
         $validated = $request->validated();
 
@@ -55,7 +55,7 @@ class MemberController extends Controller
         return view('members.edit', compact('member'));
     }
 
-    public function update(StroreMemberRequest $request, string $id)
+    public function update(StoreMemberRequest $request, string $id)
     {
         $validated = $request->validated();
 

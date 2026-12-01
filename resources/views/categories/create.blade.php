@@ -1,7 +1,7 @@
 {{-- File: resources/views/categories/create.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Add Book')
+@section('title', 'Tambah Kategori')
 
 @section('content')
     <h1>Tambah Kategori</h1>

@@ -28,7 +28,7 @@ class StoreCategoryRequest extends FormRequest
         ];
     }
 
-    public function massage(): array {
+    public function messages(): array {
         return [
             'category_name.required' => 'Category name is required',
             'category_name.max' => 'Category name may not be greater than 100 characters',

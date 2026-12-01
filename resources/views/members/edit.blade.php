@@ -21,7 +21,7 @@
         @method('PUT')
 
         <label for="nim">NIM</label>
-        <input type="number" name="nim" id="nim" value="{{ old('nim', $member['nim']) }}">
+        <input type="text" name="nim" id="nim" value="{{ old('nim', $member['nim']) }}">
         @error('nim')
             <div class="error">{{ $message }}</div>
         @enderror
@@ -33,13 +33,13 @@
         @enderror
 
         <label for="email">Email</label>
-        <input type="text" name="email" id="email" value="{{ old('email', $member['email']) }}">
+        <input type="email" name="email" id="email" value="{{ old('email', $member['email']) }}">
         @error('email')
             <div class="error">{{ $message }}</div>
         @enderror
 
         <label for="phone_num">Phone Number</label>
-        <input type="number" name="phone_num" id="phone_num" value="{{ old('phone_num', $member['phone_num']) }}">
+        <input type="text" name="phone_num" id="phone_num" value="{{ old('phone_num', $member['phone_num']) }}">
         @error('phone_num')
             <div class="error">{{ $message }}</div>
         @enderror
@@ -51,7 +51,11 @@
         @enderror
 
         <label for="status">Status</label>
-        <input type="text" name="status" id="status" value="{{ old('status', $member['status']) }}">
+        <select name="status" id="status">
+            <option value="">-- Pilih Status --</option>
+            <option value="active" @selected(old('status', $member['status']) == 'active')> Active </option>
+            <option value="non-active" @selected(old('status', $member['status']) == 'non-active')> Non-Active </option>
+        </select>
         @error('status')
             <div class="error">{{ $message }}</div>
         @enderror

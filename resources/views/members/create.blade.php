@@ -1,7 +1,7 @@
 {{-- File: resources/views/members/create.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Add Book')
+@section('title', 'Tambah Anggota')
 
 @section('content')
     <h1>Add Member</h1>
@@ -11,7 +11,7 @@
         @csrf
 
         <label for="nim">NIM</label>
-        <input type="number" name="nim" id="nim" value="{{ old('nim') }}">
+        <input type="text" name="nim" id="nim" value="{{ old('nim') }}">
         @error('nim')
             <div class="error">{{ $message }}</div>
         @enderror
@@ -23,13 +23,13 @@
         @enderror
 
         <label for="email">Email</label>
-        <input type="text" name="email" id="email" value="{{ old('email') }}">
+        <input type="email" name="email" id="email" value="{{ old('email') }}">
         @error('email')
             <div class="error">{{ $message }}</div>
         @enderror
 
         <label for="phone_num">Phone Number</label>
-        <input type="number" name="phone_num" id="phone_num" value="{{ old('phone_num') }}">
+        <input type="text" name="phone_num" id="phone_num" value="{{ old('phone_num') }}">
         @error('phone_num')
             <div class="error">{{ $message }}</div>
         @enderror
@@ -40,9 +40,9 @@
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <label for="status">Kategori</label>
+        <label for="status">Status</label>
         <select name="status" id="status">
-            <option value="">-- Pilih Kategori--</option>
+            <option value="">-- Pilih Status --</option>
                 <option value="active" @selected(old('status') == 'active')> Active </option>
                 <option value="non-active" @selected(old('status') == 'non-active')> Non-Active </option>
         </select>
