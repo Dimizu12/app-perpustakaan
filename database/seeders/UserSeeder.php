@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@library.test'],
             [
-                'name' => 'Library Admin',
+                'name' => 'Alice Anderson',
                 'password' => Hash::make('password'),
                 'role' => 'admin',
             ]
@@ -22,7 +22,7 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'officer1@library.test'],
             [
-                'name' => 'Officer One',
+                'name' => 'Brian Carter',
                 'password' => Hash::make('password'),
                 'role' => 'officer',
             ]
@@ -31,7 +31,7 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'officer2@library.test'],
             [
-                'name' => 'Officer Two',
+                'name' => 'Carol Davis',
                 'password' => Hash::make('password'),
                 'role' => 'officer',
             ]

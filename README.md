@@ -1,59 +1,88 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Campus Digital Library (`app-perpustakaan`)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel 12 application built as a semester-long case study: manage books, categories, members, and loan transactions, with session-based authentication, role-based access, a REST API, and a dashboard that consumes that API.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- CRUD for books, categories, and members (Eloquent + validation + pagination)
+- Loan transactions with multiple books and return processing
+- Login/logout, `auth` middleware, `admin` role middleware for Categories
+- Profile page with password change
+- REST API for books, members, loans, and stats (see [API.md](./API.md))
+- Dashboard and loan report that consume the internal API via Laravel HTTP Client
+- Seeders and factories for realistic demo data
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requirements
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP >= 8.2 (with `intl`, `pdo_pgsql`, `mbstring`, `fileinfo`, `openssl`)
+- Composer
+- Node.js & npm (for Vite, if you rebuild assets)
+- PostgreSQL database
 
-## Learning Laravel
+## Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+```bash
+git clone https://github.com/Dimizu12/app-perpustakaan.git
+cd app-perpustakaan
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Configure `.env` with your database credentials:
 
-## Laravel Sponsors
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=library_db
+DB_USERNAME=postgres
+DB_PASSWORD=your_password
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Also set the internal API URL used by the Dashboard and Loan Report:
 
-### Premium Partners
+```env
+INTERNAL_API_URL=http://127.0.0.1:8011
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Create the database, then migrate and seed:
 
-## Contributing
+```bash
+php artisan migrate:fresh --seed
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Seeders run in this order: `UserSeeder`, `CategorySeeder`, `BookSeeder`, `MemberSeeder`, `LoanSeeder`. Seeded accounts (password: `password`):
 
-## Code of Conduct
+| Email | Name | Role |
+|---|---|---|
+| `admin@library.test` | Alice Anderson | admin |
+| `officer1@library.test` | Brian Carter | officer |
+| `officer2@library.test` | Carol Davis | officer |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Running the app (two servers)
 
-## Security Vulnerabilities
+`php artisan serve` handles one request at a time. The Dashboard and Loan Report call this app's own API over HTTP, so a second server on a different port is required in local development:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# Terminal 1 - main app (browser)
+php artisan serve --port=8000
 
-## License
+# Terminal 2 - internal API calls only
+php artisan serve --port=8011
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Open `http://127.0.0.1:8000/login`. After login you land on the Dashboard. If the second server is not running, the Dashboard shows zero statistics and the Loan Report is empty instead of returning a 500 error.
+
+## Demo script
+
+See [DEMO.md](./DEMO.md) for the step-by-step UAS demo scenario.
+
+## Tests / checks
+
+```bash
+php artisan route:list
+php artisan route:list --path=api
+php artisan db:show
+```

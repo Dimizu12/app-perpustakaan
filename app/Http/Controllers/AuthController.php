@@ -31,7 +31,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('books.index'))
+        return redirect()->intended(route('dashboard'))
             ->with('success', 'Login successful. Welcome, ' . Auth::user()->name . '.');
     }
 
