@@ -31,20 +31,20 @@ class StoreMemberRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'Nama anggota wajib diisi.',
-            'name.max' => 'Nama anggota maksimal 100 karakter.',
-            'nim.required' => 'NIM wajib diisi.',
-            'nim.max' => 'NIM maksimal 20 karakter.',
-            'nim.unique' => 'NIM sudah terdaftar.',
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'email.max' => 'Email maksimal 100 karakter.',
-            'email.unique' => 'Email sudah terdaftar.',
-            'phone_num.required' => 'Nomor telepon wajib diisi.',
-            'phone_num.max' => 'Nomor telepon maksimal 15 karakter.',
-            'address.required' => 'Alamat wajib diisi.',
-            'status.required' => 'Status wajib dipilih.',
-            'status.in' => 'Status tidak valid.',
+            'name.required' => 'The member name is required.',
+            'name.max' => 'The member name may not be greater than 100 characters.',
+            'nim.required' => 'The NIM is required.',
+            'nim.max' => 'The NIM may not be greater than 20 characters.',
+            'nim.unique' => 'The NIM has already been taken.',
+            'email.required' => 'The email address is required.',
+            'email.email' => 'Please enter a valid email address.',
+            'email.max' => 'The email address may not be greater than 100 characters.',
+            'email.unique' => 'The email address has already been taken.',
+            'phone_num.required' => 'The phone number is required.',
+            'phone_num.max' => 'The phone number may not be greater than 15 characters.',
+            'address.required' => 'The address is required.',
+            'status.required' => 'The status is required.',
+            'status.in' => 'The selected status is invalid.',
         ];
     }
 }

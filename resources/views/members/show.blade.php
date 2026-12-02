@@ -1,9 +1,9 @@
 {{-- File: resources/views/members/show.blade.php --}}
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Detail Anggota</title>
+    <title>Member Details</title>
     <style>
         body { font-family: sans-serif; margin: 40px; max-width: 700px; }
         table { border-collapse: collapse; width: 100%; margin-top: 16px; }
@@ -16,8 +16,8 @@
     </style>
 </head>
 <body>
-    <h1>Detail Anggota</h1>
-    <p><a href="{{ route('members.index') }}">&larr; Kembali ke daftar anggota</a></p>
+    <h1>Member Details</h1>
+    <p><a href="{{ route('members.index') }}">&larr; Back to member list</a></p>
 
     <table class="info">
         <tr>
@@ -25,7 +25,7 @@
             <td>{{ $member['nim'] }}</td>
         </tr>
         <tr>
-            <th>Nama</th>
+            <th>Name</th>
             <td>{{ $member['name'] }}</td>
         </tr>
         <tr>
@@ -33,11 +33,11 @@
             <td>{{ $member['email'] }}</td>
         </tr>
         <tr>
-            <th>Nomor Telepon</th>
+            <th>Phone Number</th>
             <td>{{ $member['phone_num'] }}</td>
         </tr>
         <tr>
-            <th>Alamat</th>
+            <th>Address</th>
             <td>{{ $member['address'] }}</td>
         </tr>
         <tr>
@@ -46,16 +46,16 @@
         </tr>
     </table>
 
-    <h2>Riwayat Peminjaman</h2>
-    <p><em>Diambil lewat relasi <code>$member->loans</code> - satu anggota bisa punya banyak transaksi peminjaman.</em></p>
+    <h2>Loan History</h2>
+    <p><em>Loaded through the <code>$member->loans</code> relationship - one member can have many loan transactions.</em></p>
 
     <table>
         <thead>
             <tr>
-                <th>Tanggal Pinjam</th>
-                <th>Tanggal Kembali</th>
-                <th>Petugas</th>
-                <th>Buku</th>
+                <th>Loan Date</th>
+                <th>Return Date</th>
+                <th>Officer</th>
+                <th>Books</th>
                 <th>Status</th>
             </tr>
         </thead>
@@ -76,7 +76,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">Anggota ini belum pernah meminjam buku.</td>
+                    <td colspan="5">This member has no loans yet.</td>
                 </tr>
             @endforelse
         </tbody>

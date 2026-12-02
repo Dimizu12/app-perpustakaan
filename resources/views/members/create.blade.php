@@ -1,24 +1,24 @@
 {{-- File: resources/views/members/create.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Tambah Anggota')
+@section('title', 'Add Member')
 
 @section('content')
     <h1>Add Member</h1>
-    <p><a href="{{ route('members.index') }}">&larr; back to member list</a></p>
+    <p><a href="{{ route('members.index') }}">&larr; Back to member list</a></p>
 
     <form action="{{ route('members.store') }}" method="POST">
         @csrf
 
-        <label for="nim">NIM</label>
-        <input type="text" name="nim" id="nim" value="{{ old('nim') }}">
-        @error('nim')
-            <div class="error">{{ $message }}</div>
-        @enderror
-
         <label for="name">Name</label>
         <input type="text" name="name" id="name" value="{{ old('name') }}">
         @error('name')
+            <div class="error">{{ $message }}</div>
+        @enderror
+
+        <label for="nim">NIM</label>
+        <input type="text" name="nim" id="nim" value="{{ old('nim') }}">
+        @error('nim')
             <div class="error">{{ $message }}</div>
         @enderror
 
@@ -35,21 +35,21 @@
         @enderror
 
         <label for="address">Address</label>
-        <input type="text" name="address" id="address" value="{{ old('address') }}">
+        <textarea name="address" id="address" rows="3">{{ old('address') }}</textarea>
         @error('address')
             <div class="error">{{ $message }}</div>
         @enderror
 
         <label for="status">Status</label>
         <select name="status" id="status">
-            <option value="">-- Pilih Status --</option>
-                <option value="active" @selected(old('status') == 'active')> Active </option>
-                <option value="non-active" @selected(old('status') == 'non-active')> Non-Active </option>
+            <option value="">-- Select Status --</option>
+            <option value="active" @selected(old('status', 'active') == 'active')>Active</option>
+            <option value="non-active" @selected(old('status') == 'non-active')>Non-Active</option>
         </select>
         @error('status')
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <button type="submit" class="btn">Simpan</button>
+        <button type="submit" class="btn">Save</button>
     </form>
 @endsection

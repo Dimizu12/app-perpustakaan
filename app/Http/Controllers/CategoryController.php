@@ -22,7 +22,7 @@ class CategoryController extends Controller
         Category::create($validated);
 
         return redirect()->route('categories.index')
-            ->with('success', "Kategori \"{$validated['category_name']}\" berhasil ditambahkan.");
+            ->with('success', "Category \"{$validated['category_name']}\" successfully added.");
     }
 
     public function create() {
@@ -48,7 +48,7 @@ class CategoryController extends Controller
         $category->update($validated);
 
         return redirect()->route('categories.index')
-            ->with('success', "Kategori \"{$validated['category_name']}\" berhasil diperbarui.");
+            ->with('success', "Category \"{$validated['category_name']}\" successfully updated.");
     }
 
     public function destroy(string $id)
@@ -57,6 +57,6 @@ class CategoryController extends Controller
         $category->delete();
 
         return redirect()->route('categories.index')
-            ->with('success', 'Kategori berhasil dihapus.');
+            ->with('success', 'Category successfully deleted.');
     }
 }

@@ -1,12 +1,12 @@
 {{-- File: resources/views/categories/index.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Daftar Kategori')
+@section('title', 'Category List')
 
 @section('content')
-    <h1>Daftar Kategori</h1>
+    <h1>Category List</h1>
 
-    <p><a href="{{ route('categories.create') }}" class="btn">+ Tambah Kategori</a></p>
+    <p><a href="{{ route('categories.create') }}" class="btn">+ Add Category</a></p>
 
     <table>
         <thead>
@@ -29,13 +29,13 @@
                         <form class="inline" action="{{ route('categories.destroy', $category['id']) }}" method="POST">
                             @csrf
                             @method('DELETE')
-                            <button type="submit">Hapus</button>
+                            <button type="submit">Delete</button>
                         </form>
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4">Belum ada data kategori.</td>
+                    <td colspan="4">No categories yet.</td>
                 </tr>
             @endforelse
         </tbody>

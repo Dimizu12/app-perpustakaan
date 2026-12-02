@@ -1,9 +1,9 @@
 {{-- File: resources/views/loans/edit.blade.php --}}
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Edit Peminjaman</title>
+    <title>Edit Loan</title>
     <style>
         body { font-family: sans-serif; margin: 40px; max-width: 500px; }
         label { display: block; margin-top: 12px; font-weight: bold; }
@@ -14,16 +14,16 @@
     </style>
 </head>
 <body>
-    <h1>Edit Peminjaman</h1>
-    <p><a href="{{ route('loans.index') }}">&larr; Kembali ke daftar peminjaman</a></p>
+    <h1>Edit Loan</h1>
+    <p><a href="{{ route('loans.index') }}">&larr; Back to loan list</a></p>
 
-    <label>Anggota</label>
+    <label>Member</label>
     <div class="readonly">{{ $loan['member']['name'] }} ({{ $loan['member']['nim'] }})</div>
 
-    <label>Petugas</label>
+    <label>Officer</label>
     <div class="readonly">{{ $loan['user']['name'] }}</div>
 
-    <label>Buku</label>
+    <label>Books</label>
     <div class="readonly">
         @foreach ($loan['loanItems'] as $item)
             {{ $item['book']['title'] }}@if (!$loop->last), @endif
@@ -35,7 +35,7 @@
         @method('PUT')
         <input type="hidden" name="loan_date" value="{{ $loan['loan_date'] }}">
 
-        <label for="return_date">Tanggal Kembali</label>
+        <label for="return_date">Return Date</label>
         <input type="date" name="return_date" id="return_date" value="{{ old('return_date', $loan['return_date']) }}">
         @error('return_date')
             <div class="error">{{ $message }}</div>
@@ -43,15 +43,15 @@
 
         <label for="status">Status</label>
         <select name="status" id="status">
-            <option value="borrowed" @selected(old('status', $loan['status']) == 'borrowed')>Dipinjam</option>
-            <option value="returned" @selected(old('status', $loan['status']) == 'returned')>Dikembalikan</option>
-            <option value="late" @selected(old('status', $loan['status']) == 'late')>Terlambat</option>
+            <option value="borrowed" @selected(old('status', $loan['status']) == 'borrowed')>Borrowed</option>
+            <option value="returned" @selected(old('status', $loan['status']) == 'returned')>Returned</option>
+            <option value="late" @selected(old('status', $loan['status']) == 'late')>Late</option>
         </select>
         @error('status')
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <button type="submit" class="btn">Perbarui</button>
+        <button type="submit" class="btn">Update</button>
     </form>
 </body>
 </html>

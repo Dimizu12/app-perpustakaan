@@ -29,7 +29,7 @@ class MemberController extends Controller
         Member::create($validated);
 
         return redirect()->route('members.index')
-            ->with('success', "Anggota \"{$validated['name']}\" berhasil ditambahkan.");
+            ->with('success', "Member \"{$validated['name']}\" successfully added.");
     }
 
     public function show(string $id)
@@ -54,7 +54,7 @@ class MemberController extends Controller
         $member->update($validated);
 
         return redirect()->route('members.index')
-            ->with('success', "Anggota \"{$validated['name']}\" berhasil diperbarui.");
+            ->with('success', "Member \"{$validated['name']}\" successfully updated.");
     }
 
     public function destroy(string $id)
@@ -63,6 +63,6 @@ class MemberController extends Controller
         $member->delete();
 
         return redirect()->route('members.index')
-            ->with('success', 'Anggota berhasil dihapus.');
+            ->with('success', 'Member successfully deleted.');
     }
 }

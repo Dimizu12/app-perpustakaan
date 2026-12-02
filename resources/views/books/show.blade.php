@@ -1,6 +1,6 @@
 {{-- File: resources/views/books/show.blade.php --}}
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Book Details</title>
@@ -41,7 +41,7 @@
             <td>{{ $book['stock'] }}</td>
         </tr>
         <tr>
-            <th>Kategori</th>
+            <th>Category</th>
             <td>{{ $book['category']['category_name'] ?? '-' }}</td>
         </tr>
     </table>

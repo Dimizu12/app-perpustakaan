@@ -1,9 +1,9 @@
 {{-- File: resources/views/books/edit.blade.php --}}
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Edit Buku</title>
+    <title>Edit Book</title>
     <style>
         body { font-family: sans-serif; margin: 40px; max-width: 500px; }
         label { display: block; margin-top: 12px; font-weight: bold; }
@@ -13,52 +13,52 @@
     </style>
 </head>
 <body>
-    <h1>Edit Buku</h1>
-    <p><a href="{{ route('books.index') }}">&larr; Kembali ke daftar buku</a></p>
+    <h1>Edit Book</h1>
+    <p><a href="{{ route('books.index') }}">&larr; Back to book list</a></p>
 
     <form action="{{ route('books.update', $book['id']) }}" method="POST">
         @csrf
         @method('PUT')
 
-        <label for="title">title</label>
+        <label for="title">Title</label>
         <input type="text" name="title" id="title" value="{{ old('title', $book['title']) }}">
         @error('title')
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <label for="writer">writer</label>
+        <label for="writer">Writer</label>
         <input type="text" name="writer" id="writer" value="{{ old('writer', $book['writer']) }}">
         @error('writer')
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <label for="publisher">publisher</label>
+        <label for="publisher">Publisher</label>
         <input type="text" name="publisher" id="publisher" value="{{ old('publisher', $book['publisher']) }}">
         @error('publisher')
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <label for="publication_year">Tahun Terbit</label>
+        <label for="publication_year">Publication Year</label>
         <input type="number" name="publication_year" id="publication_year" value="{{ old('publication_year', $book['publication_year']) }}">
         @error('publication_year')
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <label for="isbn">ISBN (opsional)</label>
+        <label for="isbn">ISBN (optional)</label>
         <input type="text" name="isbn" id="isbn" value="{{ old('isbn', $book['isbn']) }}">
         @error('isbn')
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <label for="stock">stock</label>
+        <label for="stock">Stock</label>
         <input type="number" name="stock" id="stock" value="{{ old('stock', $book['stock']) }}">
         @error('stock')
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <label for="category_id">Kategori</label>
+        <label for="category_id">Category</label>
         <select name="category_id" id="category_id">
-            <option value="">-- Pilih Kategori --</option>
+            <option value="">-- Select Category --</option>
             @foreach ($categories as $category)
                 <option value="{{ $category['id'] }}" @selected(old('category_id', $book['category_id']) == $category['id'])>
                     {{ $category['category_name'] }}
@@ -69,7 +69,7 @@
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <button type="submit" class="btn">Perbarui</button>
+        <button type="submit" class="btn">Update</button>
     </form>
 </body>
 </html>

@@ -1,29 +1,29 @@
 {{-- File: resources/views/members/index.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Daftar Anggota')
+@section('title', 'Member List')
 
 @section('content')
-    <h1>Daftar Anggota</h1>
+    <h1>Member List</h1>
 
     <p><a href="{{ route('members.create') }}" class="btn">+ Add Member</a></p>
 
     <form method="GET" action="{{ route('members.index') }}">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama anggota">
-        <button type="submit">Cari</button>
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Search member name">
+        <button type="submit">Search</button>
     </form>
 
     <table>
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Nama</th>
+                <th>Name</th>
                 <th>NIM</th>
                 <th>Email</th>
-                <th>No. Telepon</th>
+                <th>Phone</th>
                 <th>Address</th>
                 <th>Status</th>
-                <th>Aksi</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -44,13 +44,13 @@
                         <form class="inline" action="{{ route('members.destroy', $member['id']) }}" method="POST">
                             @csrf
                             @method('DELETE')
-                            <button type="submit">Hapus</button>
+                            <button type="submit">Delete</button>
                         </form>
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="8">Belum ada data anggota.</td>
+                    <td colspan="8">No members yet.</td>
                 </tr>
             @endforelse
         </tbody>

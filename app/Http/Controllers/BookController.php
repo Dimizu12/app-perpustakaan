@@ -30,7 +30,7 @@ class BookController extends Controller
         Book::create($validated);
 
         return redirect()->route('books.index')
-            ->with('success', "Books \"{$validated['title']}\" berhasil ditambahkan.");
+            ->with('success', "Book \"{$validated['title']}\" successfully added.");
     }
 
     public function show(string $id)
@@ -66,7 +66,7 @@ class BookController extends Controller
         $book->update($validated);
 
         return redirect()->route('books.index')
-            ->with('success', "Book \"{$validated['title']}\" berhasil diperbarui.");
+            ->with('success', "Book \"{$validated['title']}\" successfully updated.");
     }
 
     public function destroy(string $id)
@@ -75,6 +75,6 @@ class BookController extends Controller
         $book->delete();
 
         return redirect()->route('books.index')
-            ->with('success', 'Book berhasil dihapus.');
+            ->with('success', 'Book successfully deleted.');
     }
 }

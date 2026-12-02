@@ -1,24 +1,24 @@
 {{-- File: resources/views/loans/index.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Daftar Peminjaman')
+@section('title', 'Loan List')
 
 @section('content')
-    <h1>Daftar Peminjaman</h1>
+    <h1>Loan List</h1>
 
-    <p><a href="{{ route('loans.create') }}" class="btn">+ Tambah Peminjaman</a></p>
+    <p><a href="{{ route('loans.create') }}" class="btn">+ Add Loan</a></p>
 
     <table>
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Anggota</th>
-                <th>Petugas</th>
-                <th>Buku</th>
-                <th>Tgl Pinjam</th>
-                <th>Tgl Kembali</th>
+                <th>Member</th>
+                <th>Officer</th>
+                <th>Books</th>
+                <th>Loan Date</th>
+                <th>Return Date</th>
                 <th>Status</th>
-                <th>Aksi</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -43,23 +43,23 @@
                         <a href="{{ route('loans.edit', $loan['id']) }}">Edit</a>
                         @if ($loan['status'] === 'borrowed')
                             |
-                            <form class="inline" action="{{ route('loans.kembalikan', $loan['id']) }}" method="POST">
+                            <form class="inline" action="{{ route('loans.return', $loan['id']) }}" method="POST">
                                 @csrf
                                 @method('PUT')
-                                <button type="submit">Kembalikan</button>
+                                <button type="submit">Return</button>
                             </form>
                         @endif
                         |
                         <form class="inline" action="{{ route('loans.destroy', $loan['id']) }}" method="POST">
                             @csrf
                             @method('DELETE')
-                            <button type="submit">Hapus</button>
+                            <button type="submit">Delete</button>
                         </form>
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="8">Belum ada data peminjaman.</td>
+                    <td colspan="8">No loans yet.</td>
                 </tr>
             @endforelse
         </tbody>

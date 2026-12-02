@@ -48,7 +48,8 @@ class StoreBookRequest extends FormRequest
             'stock.integer' => 'The stock must be a number.',
             'stock.min' => 'The stock cannot be less than 0.',
             'category_id.required' => 'The category must be selected.',
-            'category_id.exists' =>  'invalid category'
+            'isbn.unique' => 'The ISBN has already been taken.',
+            'category_id.exists' => 'The selected category is invalid.'
         ];
     }
 }

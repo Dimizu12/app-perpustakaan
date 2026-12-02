@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\Loan;
 use App\Models\Member;
-use App\Models\User;
 use Illuminate\Http\Request;
 
 class LoanController extends Controller
@@ -23,16 +22,14 @@ class LoanController extends Controller
     {
         $members = Member::all();
         $books = Book::all();
-        $users = User::all();
 
-        return view('loans.create', compact('members', 'books', 'users'));
+        return view('loans.create', compact('members', 'books'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
             'member_id' => 'required|integer|exists:members,id',
-            'user_id' => 'required|integer|exists:users,id',
             'loan_date' => 'required|date',
             'return_date' => 'required|date|after_or_equal:loan_date',
             'book_ids' => 'required|array|min:1',
@@ -41,7 +38,7 @@ class LoanController extends Controller
 
         $loan = Loan::create([
             'member_id' => $validated['member_id'],
-            'user_id' => $validated['user_id'],
+            'user_id' => auth()->id(),
             'loan_date' => $validated['loan_date'],
             'return_date' => $validated['return_date'],
         ]);
@@ -51,7 +48,7 @@ class LoanController extends Controller
         }
 
         return redirect()->route('loans.index')
-            ->with('success', 'Transaksi peminjaman berhasil dibuat.');
+            ->with('success', 'Loan transaction successfully created.');
     }
 
     public function show(string $id)
@@ -77,8 +74,8 @@ class LoanController extends Controller
             'return_date' => 'required|date|after_or_equal:loan_date',
             'status' => 'required|in:borrowed,returned,late',
         ], [
-            'return_date.required' => 'Tanggal kembali wajib diisi.',
-            'return_date.after_or_equal' => 'Tanggal kembali tidak boleh sebelum tanggal pinjam.',
+            'return_date.required' => 'The return date is required.',
+            'return_date.after_or_equal' => 'The return date cannot be earlier than the loan date.',
         ]);
 
         $loan->update([
@@ -87,7 +84,7 @@ class LoanController extends Controller
         ]);
 
         return redirect()->route('loans.index')
-            ->with('success', 'Transaksi peminjaman berhasil diperbarui.');
+            ->with('success', 'Loan transaction successfully updated.');
     }
 
     public function destroy(string $id)
@@ -97,10 +94,10 @@ class LoanController extends Controller
         $loan->delete();
 
         return redirect()->route('loans.index')
-            ->with('success', 'Transaksi peminjaman berhasil dihapus.');
+            ->with('success', 'Loan transaction successfully deleted.');
     }
 
-    public function kembalikan(string $id)
+    public function returnBook(string $id)
     {
         $loan = Loan::findOrFail($id);
         $loan->update([
@@ -109,6 +106,6 @@ class LoanController extends Controller
         ]);
 
         return redirect()->route('loans.index')
-            ->with('success', 'Buku berhasil dikembalikan.');
+            ->with('success', 'Book successfully returned.');
     }
 }

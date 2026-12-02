@@ -1,9 +1,9 @@
 {{-- File: resources/views/categories/edit.blade.php --}}
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Edit Kategori</title>
+    <title>Edit Category</title>
     <style>
         body { font-family: sans-serif; margin: 40px; max-width: 500px; }
         label { display: block; margin-top: 12px; font-weight: bold; }
@@ -13,26 +13,26 @@
     </style>
 </head>
 <body>
-    <h1>Edit Kategori</h1>
-    <p><a href="{{ route('categories.index') }}">&larr; Kembali ke daftar kategori</a></p>
+    <h1>Edit Category</h1>
+    <p><a href="{{ route('categories.index') }}">&larr; Back to category list</a></p>
 
     <form action="{{ route('categories.update', $category['id']) }}" method="POST">
         @csrf
         @method('PUT')
 
-        <label for="category_name">Nama Kategori</label>
+        <label for="category_name">Category Name</label>
         <input type="text" name="category_name" id="category_name" value="{{ old('category_name', $category['category_name']) }}">
         @error('category_name')
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <label for="description">Description (opsional)</label>
+        <label for="description">Description (optional)</label>
         <textarea name="description" id="description" rows="4">{{ old('description', $category['description']) }}</textarea>
         @error('description')
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <button type="submit" class="btn">Perbarui</button>
+        <button type="submit" class="btn">Update</button>
     </form>
 </body>
 </html>

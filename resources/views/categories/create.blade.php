@@ -1,11 +1,11 @@
 {{-- File: resources/views/categories/create.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Tambah Kategori')
+@section('title', 'Add Category')
 
 @section('content')
-    <h1>Tambah Kategori</h1>
-    <p><a href="{{ route('categories.index') }}">&larr; Kembali ke daftar kategori</a></p>
+    <h1>Add Category</h1>
+    <p><a href="{{ route('categories.index') }}">&larr; Back to category list</a></p>
 
     <form action="{{ route('categories.store') }}" method="POST">
         @csrf
@@ -16,12 +16,12 @@
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <label for="description">Description (opsional)</label>
+        <label for="description">Description (optional)</label>
         <textarea name="description" id="description" rows="4">{{ old('description') }}</textarea>
         @error('description')
             <div class="error">{{ $message }}</div>
         @enderror
 
-        <button type="submit" class="btn">Simpan</button>
+        <button type="submit" class="btn">Save</button>
     </form>
 @endsection

@@ -1,9 +1,9 @@
 {{-- File: resources/views/loans/show.blade.php --}}
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Detail Peminjaman</title>
+    <title>Loan Details</title>
     <style>
         body { font-family: sans-serif; margin: 40px; max-width: 600px; }
         table { border-collapse: collapse; width: 100%; margin-top: 16px; }
@@ -16,28 +16,28 @@
     </style>
 </head>
 <body>
-    <h1>Detail Peminjaman</h1>
-    <p><a href="{{ route('loans.index') }}">&larr; Kembali ke daftar peminjaman</a></p>
+    <h1>Loan Details</h1>
+    <p><a href="{{ route('loans.index') }}">&larr; Back to loan list</a></p>
 
     <table class="info">
         <tr>
-            <th>Anggota</th>
+            <th>Member</th>
             <td>{{ $loan['member']['name'] }} ({{ $loan['member']['nim'] }})</td>
         </tr>
         <tr>
-            <th>Petugas</th>
+            <th>Officer</th>
             <td>{{ $loan['user']['name'] }}</td>
         </tr>
         <tr>
-            <th>Tanggal Pinjam</th>
+            <th>Loan Date</th>
             <td>{{ $loan['loan_date'] }}</td>
         </tr>
         <tr>
-            <th>Tanggal Kembali</th>
+            <th>Return Date</th>
             <td>{{ $loan['return_date'] }}</td>
         </tr>
         <tr>
-            <th>Tanggal Dikembalikan</th>
+            <th>Date Returned</th>
             <td>{{ $loan['date_returned'] ?? '-' }}</td>
         </tr>
         <tr>
@@ -48,12 +48,12 @@
         </tr>
     </table>
 
-    <h2>Buku yang Dipinjam</h2>
+    <h2>Borrowed Books</h2>
     <table>
         <thead>
             <tr>
-                <th>Judul</th>
-                <th>Penulis</th>
+                <th>Title</th>
+                <th>Writer</th>
             </tr>
         </thead>
         <tbody>
