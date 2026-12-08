@@ -4,42 +4,67 @@
 @section('title', 'Category List')
 
 @section('content')
-    <h1>Category List</h1>
+    <x-ui.page-header title="Categories" subtitle="Organize the collection into clear subject areas.">
+        <a href="{{ route('categories.create') }}" class="btn btn-primary">
+            <x-ui.icon name="plus" class="h-4 w-4" />
+            <span>Add category</span>
+        </a>
+    </x-ui.page-header>
 
-    <p><a href="{{ route('categories.create') }}" class="btn">+ Add Category</a></p>
+    <div class="table-card">
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($categories as $category)
+                        <tr>
+                            <td data-label="ID" class="text-slate-500">{{ $category['id'] }}</td>
+                            <td data-label="Category" class="cell-primary">
+                                <div class="cell-stack">
+                                    <span class="cell-title">{{ $category['category_name'] }}</span>
+                                    <span class="cell-muted">{{ $category['description'] ?: 'No description' }}</span>
+                                </div>
+                            </td>
+                            <td data-label="Actions">
+                                <div class="row-actions">
+                                    <a href="{{ route('categories.edit', $category['id']) }}" class="icon-btn" title="Edit category" aria-label="Edit {{ $category['category_name'] }}">
+                                        <x-ui.icon name="pencil" class="h-4 w-4" />
+                                    </a>
+                                    <form action="{{ route('categories.destroy', $category['id']) }}" method="POST" class="inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="icon-btn icon-btn-danger" title="Delete category" aria-label="Delete {{ $category['category_name'] }}">
+                                            <x-ui.icon name="trash" class="h-4 w-4" />
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="3" data-label="">
+                                <x-ui.empty-state
+                                    icon="tag"
+                                    title="No categories yet"
+                                    description="Create a category to start organizing the collection."
+                                >
+                                    <a href="{{ route('categories.create') }}" class="btn btn-primary">Add category</a>
+                                </x-ui.empty-state>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Category Name</th>
-                <th>Description</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse ($categories as $category)
-                <tr>
-                    <td>{{ $category['id'] }}</td>
-                    <td>{{ $category['category_name'] }}</td>
-                    <td>{{ $category['description'] ?? '-' }}</td>
-                    <td>
-                        <a href="{{ route('categories.edit', $category['id']) }}">Edit</a>
-                        |
-                        <form class="inline" action="{{ route('categories.destroy', $category['id']) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">Delete</button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="4">No categories yet.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-
-    {{ $categories->links() }}
+    <div class="pagination-wrap">
+        {{ $categories->links() }}
+    </div>
 @endsection

@@ -12,6 +12,17 @@ class ProfileController extends Controller
         return view('profile.show');
     }
 
+    public function updateTheme(Request $request)
+    {
+        $validated = $request->validate([
+            'theme' => 'required|in:light,dark',
+        ]);
+
+        auth()->user()->update(['theme' => $validated['theme']]);
+
+        return back()->with('success', 'Theme preference saved.');
+    }
+
     public function updatePassword(Request $request)
     {
         $validated = $request->validate([
@@ -31,6 +42,9 @@ class ProfileController extends Controller
         }
 
         auth()->user()->update(['password' => Hash::make($validated['password'])]);
+
+        // Existing API tokens must not survive a password change.
+        auth()->user()->tokens()->delete();
 
         return back()->with('success', 'Password changed successfully.');
     }

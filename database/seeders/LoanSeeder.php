@@ -6,6 +6,7 @@ use App\Models\Book;
 use App\Models\Loan;
 use App\Models\Member;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
 class LoanSeeder extends Seeder
@@ -21,19 +22,41 @@ class LoanSeeder extends Seeder
             $returnDate = $loanDate->copy()->addDays(7);
             $status = fake()->randomElement(['borrowed', 'returned', 'returned', 'late']);
 
+            // Negative subDays means the book came back after the due date.
+            $dateReturned = $status === 'returned'
+                ? $returnDate->copy()->subDays(fake()->numberBetween(-2, 3))->toDateString()
+                : null;
+
+            $fine = 0;
+            if ($dateReturned !== null) {
+                $due = Carbon::parse($returnDate->toDateString())->startOfDay();
+                $returned = Carbon::parse($dateReturned)->startOfDay();
+                if ($returned->gt($due)) {
+                    $fine = abs($returned->diffInDays($due)) * (float) config('library.fine_per_day');
+                }
+            }
+
             $loan = Loan::create([
                 'member_id' => $memberIds->random(),
                 'user_id' => $userIds->random(),
                 'loan_date' => $loanDate->toDateString(),
                 'return_date' => $returnDate->toDateString(),
-                'date_returned' => $status === 'returned'
-                    ? $returnDate->copy()->subDays(fake()->numberBetween(0, 3))->toDateString()
-                    : null,
+                'date_returned' => $dateReturned,
                 'status' => $status,
+                'fine_amount' => $fine,
+                'fine_paid' => $fine > 0 ? fake()->boolean(30) : false,
             ]);
 
-            $bookIds->random(fake()->numberBetween(1, min(3, $bookIds->count())))
-                ->each(fn ($bookId) => $loan->loanItems()->create(['book_id' => $bookId]));
+            $selectedBookIds = $bookIds->random(fake()->numberBetween(1, min(3, $bookIds->count())));
+
+            foreach ($selectedBookIds as $bookId) {
+                $loan->loanItems()->create(['book_id' => $bookId]);
+
+                // Active loans must reduce stock, matching LoanService::create().
+                if ($dateReturned === null) {
+                    Book::whereKey($bookId)->where('stock', '>', 0)->decrement('stock');
+                }
+            }
         }
     }
 }

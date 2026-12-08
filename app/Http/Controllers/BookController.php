@@ -3,21 +3,33 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBookRequest;
-use Illuminate\Http\Request;
 use App\Models\Book;
 use App\Models\Category;
+use App\Queries\BookQuery;
+use App\Services\BookCoverService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class BookController extends Controller
 {
-    public function index()
-    {
-        $books = Book::with('category')->orderBy('id')->paginate(10);
+    public function __construct(private readonly BookCoverService $covers) {}
 
-        return view('books.index', compact('books'));
+    public function index(Request $request)
+    {
+        Gate::authorize('viewAny', Book::class);
+
+        $books = BookQuery::apply(Book::with('category'), $request)
+            ->paginate(10)
+            ->appends($request->query());
+        $categories = Category::orderBy('category_name')->get();
+
+        return view('books.index', compact('books', 'categories'));
     }
 
     public function create()
     {
+        Gate::authorize('create', Book::class);
+
         $categories = Category::all();
 
         return view('books.create', compact('categories'));
@@ -25,17 +37,26 @@ class BookController extends Controller
 
     public function store(StoreBookRequest $request)
     {
-        $validated = $request->validated();
+        Gate::authorize('create', Book::class);
 
-        Book::create($validated);
+        $data = $request->validated();
+        $data['cover'] = $this->covers->store($request->file('cover'));
+
+        try {
+            Book::create($data);
+        } catch (\Throwable $e) {
+            $this->covers->delete($data['cover']);
+            throw $e;
+        }
 
         return redirect()->route('books.index')
-            ->with('success', "Book \"{$validated['title']}\" successfully added.");
+            ->with('success', "Book \"{$data['title']}\" successfully added.");
     }
 
     public function show(string $id)
     {
         $book = Book::with('category')->findOrFail($id);
+        Gate::authorize('view', $book);
 
         return view('books.show', compact('book'));
     }
@@ -43,6 +64,7 @@ class BookController extends Controller
     public function edit(string $id)
     {
         $book = Book::findOrFail($id);
+        Gate::authorize('update', $book);
         $categories = Category::all();
 
         return view('books.edit', compact('book', 'categories'));
@@ -51,28 +73,38 @@ class BookController extends Controller
     public function update(StoreBookRequest $request, string $id)
     {
         $book = Book::findOrFail($id);
-        $validated = $request->validated();
+        Gate::authorize('update', $book);
 
-        // $validated = $request->validate([
-        //     'title' => 'required|string|max:200',
-        //     'writer' => 'required|string|max:100',
-        //     'publisher' => 'required|string|max:100',
-        //     'publication_year' => 'required|integer|min:1900|max:'.date('Y'),
-        //     'isbn' => 'nullable|string|max:20',
-        //     'stock' => 'required|integer|min:0',
-        //     'category_id' => 'required|integer|exists:categories,id',
-        // ]);
+        $oldCover = $book->cover;
+        $data = $request->validated();
+        $data['cover'] = $request->hasFile('cover')
+            ? $this->covers->store($request->file('cover'))
+            : $book->cover;
 
-        $book->update($validated);
+        $book->update($data);
+
+        if ($request->hasFile('cover')) {
+            $this->covers->delete($oldCover);
+        }
 
         return redirect()->route('books.index')
-            ->with('success', "Book \"{$validated['title']}\" successfully updated.");
+            ->with('success', "Book \"{$data['title']}\" successfully updated.");
     }
 
     public function destroy(string $id)
     {
         $book = Book::findOrFail($id);
+        Gate::authorize('delete', $book);
+
+        if ($book->loanItems()->exists()) {
+            return back()->withErrors([
+                'delete' => 'This book has loan history and cannot be deleted.',
+            ]);
+        }
+
+        $cover = $book->cover;
         $book->delete();
+        $this->covers->delete($cover);
 
         return redirect()->route('books.index')
             ->with('success', 'Book successfully deleted.');

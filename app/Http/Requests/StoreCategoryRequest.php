@@ -24,11 +24,12 @@ class StoreCategoryRequest extends FormRequest
     {
         return [
             'category_name' => 'required|string|max:100',
-            'description' => 'nullable|string'
+            'description' => 'nullable|string',
         ];
     }
 
-    public function messages(): array {
+    public function messages(): array
+    {
         return [
             'category_name.required' => 'Category name is required',
             'category_name.max' => 'Category name may not be greater than 100 characters',

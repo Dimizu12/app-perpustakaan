@@ -1,66 +1,57 @@
 {{-- File: resources/views/members/edit.blade.php --}}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Member</title>
-    <style>
-        body { font-family: sans-serif; margin: 40px; max-width: 500px; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        input, select, textarea { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; }
-        .error { color: #b91c1c; font-size: 14px; margin-top: 4px; }
-        .btn { margin-top: 20px; padding: 8px 16px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
-    </style>
-</head>
-<body>
-    <h1>Edit Member</h1>
-    <p><a href="{{ route('members.index') }}">&larr; Back to member list</a></p>
+@extends('layouts.app')
 
-    <form action="{{ route('members.update', $member['id']) }}" method="POST">
+@section('title', 'Edit Member')
+
+@section('content')
+    <x-ui.page-header title="Edit member" :subtitle="$member['name']">
+        <a href="{{ route('members.index') }}" class="btn btn-ghost">
+            <x-ui.icon name="arrow-left" class="h-4 w-4" />
+            <span>Back to members</span>
+        </a>
+    </x-ui.page-header>
+
+    <form action="{{ route('members.update', $member['id']) }}" method="POST" class="space-y-6">
         @csrf
         @method('PUT')
 
-        <label for="name">Name</label>
-        <input type="text" name="name" id="name" value="{{ old('name', $member['name']) }}">
-        @error('name')
-            <div class="error">{{ $message }}</div>
-        @enderror
+        <x-ui.card title="Member details" subtitle="Update contact and identification information.">
+            <div class="form-grid">
+                <x-ui.field label="Name" name="name">
+                    <input type="text" name="name" id="name" value="{{ old('name', $member['name']) }}" required>
+                </x-ui.field>
 
-        <label for="nim">NIM</label>
-        <input type="text" name="nim" id="nim" value="{{ old('nim', $member['nim']) }}">
-        @error('nim')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                <x-ui.field label="NIM" name="nim">
+                    <input type="text" name="nim" id="nim" value="{{ old('nim', $member['nim']) }}" required>
+                </x-ui.field>
 
-        <label for="email">Email</label>
-        <input type="email" name="email" id="email" value="{{ old('email', $member['email']) }}">
-        @error('email')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                <x-ui.field label="Email" name="email">
+                    <input type="email" name="email" id="email" value="{{ old('email', $member['email']) }}" autocomplete="email" required>
+                </x-ui.field>
 
-        <label for="phone_num">Phone Number</label>
-        <input type="text" name="phone_num" id="phone_num" value="{{ old('phone_num', $member['phone_num']) }}">
-        @error('phone_num')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                <x-ui.field label="Phone number" name="phone_num">
+                    <input type="text" name="phone_num" id="phone_num" value="{{ old('phone_num', $member['phone_num']) }}" required>
+                </x-ui.field>
 
-        <label for="address">Address</label>
-        <textarea name="address" id="address" rows="3">{{ old('address', $member['address']) }}</textarea>
-        @error('address')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                <x-ui.field label="Address" name="address" class="field-full">
+                    <textarea name="address" id="address" rows="3" required>{{ old('address', $member['address']) }}</textarea>
+                </x-ui.field>
 
-        <label for="status">Status</label>
-        <select name="status" id="status">
-            <option value="">-- Select Status --</option>
-            <option value="active" @selected(old('status', $member['status']) == 'active')>Active</option>
-            <option value="non-active" @selected(old('status', $member['status']) == 'non-active')>Non-Active</option>
-        </select>
-        @error('status')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                <x-ui.field label="Status" name="status">
+                    <select name="status" id="status" required>
+                        <option value="active" @selected(old('status', $member['status']) === 'active')>Active</option>
+                        <option value="non-active" @selected(old('status', $member['status']) === 'non-active')>Non-active</option>
+                    </select>
+                </x-ui.field>
+            </div>
+        </x-ui.card>
 
-        <button type="submit" class="btn">Update</button>
+        <div class="form-actions">
+            <a href="{{ route('members.index') }}" class="btn btn-ghost">Cancel</a>
+            <button type="submit" class="btn btn-primary">
+                <x-ui.icon name="check" class="h-4 w-4" />
+                <span>Update member</span>
+            </button>
+        </div>
     </form>
-</body>
-</html>
+@endsection

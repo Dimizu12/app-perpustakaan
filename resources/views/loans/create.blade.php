@@ -1,71 +1,68 @@
 {{-- File: resources/views/loans/create.blade.php --}}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Add Loan</title>
-    <style>
-        body { font-family: sans-serif; margin: 40px; max-width: 500px; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        input, select { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; }
-        .checkbox-list { border: 1px solid #ccc; border-radius: 4px; padding: 10px; margin-top: 4px; max-height: 200px; overflow-y: auto; }
-        .checkbox-list label { display: block; font-weight: normal; margin-top: 0; }
-        .checkbox-list input { width: auto; margin-right: 6px; }
-        .error { color: #b91c1c; font-size: 14px; margin-top: 4px; }
-        .btn { margin-top: 20px; padding: 8px 16px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
-    </style>
-</head>
-<body>
-    <h1>Add Loan</h1>
-    <p><a href="{{ route('loans.index') }}">&larr; Back to loan list</a></p>
+@extends('layouts.app')
 
-    <form action="{{ route('loans.store') }}" method="POST">
+@section('title', 'Add Loan')
+
+@section('content')
+    <x-ui.page-header title="New loan" subtitle="Record a new borrowing transaction.">
+        <a href="{{ route('loans.index') }}" class="btn btn-ghost">
+            <x-ui.icon name="arrow-left" class="h-4 w-4" />
+            <span>Back to loans</span>
+        </a>
+    </x-ui.page-header>
+
+    <form action="{{ route('loans.store') }}" method="POST" class="space-y-6">
         @csrf
 
-        <label for="member_id">Member</label>
-        <select name="member_id" id="member_id">
-            <option value="">-- Select Member --</option>
-            @foreach ($members as $member)
-                <option value="{{ $member['id'] }}" @selected(old('member_id') == $member['id'])>
-                    {{ $member['name'] }} ({{ $member['nim'] }})
-                </option>
-            @endforeach
-        </select>
-        @error('member_id')
-            <div class="error">{{ $message }}</div>
-        @enderror
+        <x-ui.card title="Loan details" subtitle="Choose the member and the borrowing period.">
+            <div class="form-grid">
+                <x-ui.async-combobox
+                    label="Member"
+                    name="member_id"
+                    url="{{ route('lookup.members') }}"
+                    placeholder="Search members by name, NIM, or email"
+                    :selected="$selectedMemberOption ? [$selectedMemberOption] : []"
+                    error-key="member_id"
+                    class="field-full"
+                    hint="Inactive members appear in results but cannot be selected."
+                    empty-message="No members match that search."
+                />
 
-        <p><em>Recorded by: {{ auth()->user()->name }} (automatically from the logged-in account).</em></p>
+                <x-ui.field label="Loan date" name="loan_date">
+                    <input type="date" name="loan_date" id="loan_date" value="{{ old('loan_date', now()->toDateString()) }}" required>
+                </x-ui.field>
 
-        <label for="loan_date">Loan Date</label>
-        <input type="date" name="loan_date" id="loan_date" value="{{ old('loan_date') }}">
-        @error('loan_date')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                <x-ui.field label="Return date" name="return_date">
+                    <input type="date" name="return_date" id="return_date" value="{{ old('return_date', now()->addDays(7)->toDateString()) }}" required>
+                </x-ui.field>
 
-        <label for="return_date">Return Date</label>
-        <input type="date" name="return_date" id="return_date" value="{{ old('return_date') }}">
-        @error('return_date')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                <div class="field field-full">
+                    <span class="field-label">Recorded by</span>
+                    <div class="readonly">{{ auth()->user()->name }} ({{ ucfirst(auth()->user()->role) }})</div>
+                    <p class="field-hint">Automatically taken from the logged-in account.</p>
+                </div>
+            </div>
+        </x-ui.card>
 
-        <label>Books to Borrow</label>
-        <div class="checkbox-list">
-            @forelse ($books as $book)
-                <label>
-                    <input type="checkbox" name="book_ids[]" value="{{ $book['id'] }}"
-                        @checked(in_array($book['id'], (array) old('book_ids', [])))>
-                    {{ $book['title'] }} (stock: {{ $book['stock'] }})
-                </label>
-            @empty
-                <p>No books yet.</p>
-            @endforelse
+        <x-ui.card title="Books to borrow" subtitle="Search the catalogue by title, writer, or ISBN.">
+            <x-ui.async-combobox
+                name="book_ids"
+                url="{{ route('lookup.books') }}"
+                :multiple="true"
+                :selected="$selectedBookOptions"
+                error-key="book_ids"
+                placeholder="Search books by title, writer, or ISBN"
+                hint="Out-of-stock titles cannot be selected."
+                empty-message="No books match that search."
+            />
+        </x-ui.card>
+
+        <div class="form-actions">
+            <a href="{{ route('loans.index') }}" class="btn btn-ghost">Cancel</a>
+            <button type="submit" class="btn btn-primary">
+                <x-ui.icon name="check" class="h-4 w-4" />
+                <span>Save loan</span>
+            </button>
         </div>
-        @error('book_ids')
-            <div class="error">{{ $message }}</div>
-        @enderror
-
-        <button type="submit" class="btn">Save</button>
     </form>
-</body>
-</html>
+@endsection

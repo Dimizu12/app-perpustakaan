@@ -1,57 +1,62 @@
 {{-- File: resources/views/loans/edit.blade.php --}}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Loan</title>
-    <style>
-        body { font-family: sans-serif; margin: 40px; max-width: 500px; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        input, select { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; }
-        .error { color: #b91c1c; font-size: 14px; margin-top: 4px; }
-        .btn { margin-top: 20px; padding: 8px 16px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
-        .readonly { background: #f3f4f6; padding: 8px; border-radius: 4px; margin-top: 4px; }
-    </style>
-</head>
-<body>
-    <h1>Edit Loan</h1>
-    <p><a href="{{ route('loans.index') }}">&larr; Back to loan list</a></p>
+@extends('layouts.app')
 
-    <label>Member</label>
-    <div class="readonly">{{ $loan['member']['name'] }} ({{ $loan['member']['nim'] }})</div>
+@section('title', 'Edit Loan')
 
-    <label>Officer</label>
-    <div class="readonly">{{ $loan['user']['name'] }}</div>
+@section('content')
+    <x-ui.page-header title="Edit loan" subtitle="Adjust the borrowing dates for this active loan.">
+        <a href="{{ route('loans.index') }}" class="btn btn-ghost">
+            <x-ui.icon name="arrow-left" class="h-4 w-4" />
+            <span>Back to loans</span>
+        </a>
+    </x-ui.page-header>
 
-    <label>Books</label>
-    <div class="readonly">
-        @foreach ($loan['loanItems'] as $item)
-            {{ $item['book']['title'] }}@if (!$loop->last), @endif
-        @endforeach
-    </div>
-
-    <form action="{{ route('loans.update', $loan['id']) }}" method="POST">
+    <form action="{{ route('loans.update', $loan['id']) }}" method="POST" class="space-y-6">
         @csrf
         @method('PUT')
-        <input type="hidden" name="loan_date" value="{{ $loan['loan_date'] }}">
 
-        <label for="return_date">Return Date</label>
-        <input type="date" name="return_date" id="return_date" value="{{ old('return_date', $loan['return_date']) }}">
-        @error('return_date')
-            <div class="error">{{ $message }}</div>
-        @enderror
+        <x-ui.card title="Loan details" subtitle="Member and officer information cannot be changed.">
+            <div class="form-grid">
+                <div class="field">
+                    <span class="field-label">Member</span>
+                    <div class="readonly">{{ $loan['member']['name'] }} ({{ $loan['member']['nim'] }})</div>
+                </div>
 
-        <label for="status">Status</label>
-        <select name="status" id="status">
-            <option value="borrowed" @selected(old('status', $loan['status']) == 'borrowed')>Borrowed</option>
-            <option value="returned" @selected(old('status', $loan['status']) == 'returned')>Returned</option>
-            <option value="late" @selected(old('status', $loan['status']) == 'late')>Late</option>
-        </select>
-        @error('status')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                <div class="field">
+                    <span class="field-label">Officer</span>
+                    <div class="readonly">{{ $loan['user']['name'] }}</div>
+                </div>
 
-        <button type="submit" class="btn">Update</button>
+                <div class="field field-full">
+                    <span class="field-label">Books</span>
+                    <div class="readonly">
+                        @foreach ($loan['loanItems'] as $item)
+                            <span class="block">{{ $item['book']['title'] }}</span>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="field">
+                    <span class="field-label">Status</span>
+                    <div class="readonly">{{ ucfirst($loan['status']) }}</div>
+                </div>
+
+                <x-ui.field label="Loan date" name="loan_date">
+                    <input type="date" name="loan_date" id="loan_date" value="{{ old('loan_date', $loan['loan_date']?->toDateString()) }}" required>
+                </x-ui.field>
+
+                <x-ui.field label="Return date" name="return_date">
+                    <input type="date" name="return_date" id="return_date" value="{{ old('return_date', $loan['return_date']?->toDateString()) }}" required>
+                </x-ui.field>
+            </div>
+        </x-ui.card>
+
+        <div class="form-actions">
+            <a href="{{ route('loans.index') }}" class="btn btn-ghost">Cancel</a>
+            <button type="submit" class="btn btn-primary">
+                <x-ui.icon name="check" class="h-4 w-4" />
+                <span>Update loan</span>
+            </button>
+        </div>
     </form>
-</body>
-</html>
+@endsection

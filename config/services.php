@@ -36,7 +36,8 @@ return [
     ],
 
     'internal_api' => [
-        'base_url' => env('INTERNAL_API_URL', 'http://127.0.0.1:8011'),
+        'base_url' => env('INTERNAL_API_URL', 'http://127.0.0.1:8012'),
+        'token' => env('INTERNAL_API_TOKEN'),
     ],
 
 ];

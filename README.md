@@ -8,7 +8,7 @@ A Laravel 12 application built as a semester-long case study: manage books, cate
 - Loan transactions with multiple books and return processing
 - Login/logout, `auth` middleware, `admin` role middleware for Categories
 - Profile page with password change
-- REST API for books, members, loans, and stats (see [API.md](./API.md))
+- REST API for books, members, loans, and stats
 - Dashboard and loan report that consume the internal API via Laravel HTTP Client
 - Seeders and factories for realistic demo data
 
@@ -74,10 +74,6 @@ php artisan serve --port=8011
 ```
 
 Open `http://127.0.0.1:8000/login`. After login you land on the Dashboard. If the second server is not running, the Dashboard shows zero statistics and the Loan Report is empty instead of returning a 500 error.
-
-## Demo script
-
-See [DEMO.md](./DEMO.md) for the step-by-step UAS demo scenario.
 
 ## Tests / checks
 

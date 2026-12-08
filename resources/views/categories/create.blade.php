@@ -4,24 +4,34 @@
 @section('title', 'Add Category')
 
 @section('content')
-    <h1>Add Category</h1>
-    <p><a href="{{ route('categories.index') }}">&larr; Back to category list</a></p>
+    <x-ui.page-header title="Add category" subtitle="Create a new subject area for the collection.">
+        <a href="{{ route('categories.index') }}" class="btn btn-ghost">
+            <x-ui.icon name="arrow-left" class="h-4 w-4" />
+            <span>Back to categories</span>
+        </a>
+    </x-ui.page-header>
 
-    <form action="{{ route('categories.store') }}" method="POST">
+    <form action="{{ route('categories.store') }}" method="POST" class="space-y-6">
         @csrf
 
-        <label for="category_name">Category Name</label>
-        <input type="text" name="category_name" id="category_name" value="{{ old('category_name') }}">
-        @error('category_name')
-            <div class="error">{{ $message }}</div>
-        @enderror
+        <x-ui.card title="Category details">
+            <div class="form-grid">
+                <x-ui.field label="Category name" name="category_name">
+                    <input type="text" name="category_name" id="category_name" value="{{ old('category_name') }}" required>
+                </x-ui.field>
 
-        <label for="description">Description (optional)</label>
-        <textarea name="description" id="description" rows="4">{{ old('description') }}</textarea>
-        @error('description')
-            <div class="error">{{ $message }}</div>
-        @enderror
+                <x-ui.field label="Description" name="description" class="field-full" hint="Optional. A short note about what belongs here.">
+                    <textarea name="description" id="description" rows="4">{{ old('description') }}</textarea>
+                </x-ui.field>
+            </div>
+        </x-ui.card>
 
-        <button type="submit" class="btn">Save</button>
+        <div class="form-actions">
+            <a href="{{ route('categories.index') }}" class="btn btn-ghost">Cancel</a>
+            <button type="submit" class="btn btn-primary">
+                <x-ui.icon name="check" class="h-4 w-4" />
+                <span>Save category</span>
+            </button>
+        </div>
     </form>
 @endsection
